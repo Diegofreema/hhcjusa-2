@@ -1,0 +1,2877 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HHCJ — Handmaids of the Holy Child Jesus</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #1b4fa8;
+        --navy-dark: #0f3278;
+        --navy-deeper: #0a2255;
+        --sky: #5bb8e8;
+        --sky-light: #87ceeb;
+        --sky-mid: #3a9ed4;
+        --cream: #eef4fb;
+        --ivory: #f5f9ff;
+        --charcoal: #1a1a2e;
+        --gray: #5a6a80;
+        --white: #ffffff;
+        --glass: rgba(255, 255, 255, 0.08);
+        --glass-b: rgba(255, 255, 255, 0.15);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Lato', sans-serif;
+        color: var(--charcoal);
+        background: var(--ivory);
+        overflow-x: hidden;
+      }
+
+      /* NOISE */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        opacity: 0.025;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* TYPOGRAPHY */
+      .eyebrow {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--sky);
+        display: block;
+        margin-bottom: 16px;
+      }
+      .eyebrow.dark {
+        color: var(--navy);
+      }
+      .eyebrow.white {
+        color: rgba(255, 255, 255, 0.65);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Cormorant Garamond', serif;
+        line-height: 1.1;
+      }
+      h1 {
+        font-size: clamp(46px, 6vw, 78px);
+        font-weight: 700;
+      }
+      h2 {
+        font-size: clamp(32px, 4vw, 52px);
+        font-weight: 600;
+      }
+      h3 {
+        font-size: clamp(20px, 2.5vw, 27px);
+        font-weight: 600;
+      }
+      p {
+        font-family: 'Lato', sans-serif;
+        font-size: 17px;
+        line-height: 1.85;
+        color: var(--gray);
+      }
+
+      /* BUTTONS */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 15px 34px;
+        border-radius: 50px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .btn-sky {
+        background: var(--sky);
+        color: var(--white);
+      }
+      .btn-sky:hover {
+        background: var(--sky-mid);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 12px 40px rgba(91, 184, 232, 0.45);
+      }
+      .btn-navy {
+        background: var(--navy);
+        color: white;
+      }
+      .btn-navy:hover {
+        background: var(--navy-dark);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 12px 40px rgba(27, 79, 168, 0.4);
+      }
+      .btn-outline-white {
+        background: transparent;
+        color: white;
+        border: 1.5px solid rgba(255, 255, 255, 0.6);
+      }
+      .btn-outline-white:hover {
+        background: white;
+        color: var(--navy);
+        transform: translateY(-2px);
+      }
+      .btn-outline-navy {
+        background: transparent;
+        color: var(--navy);
+        border: 1.5px solid var(--navy);
+      }
+      .btn-outline-navy:hover {
+        background: var(--navy);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* LAYOUT */
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+      .section-pad {
+        padding: 110px 0;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .sky-line {
+        width: 60px;
+        height: 2px;
+        background: var(--sky);
+        margin: 18px 0;
+      }
+      .sky-line.center {
+        margin: 18px auto;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .mt-6 {
+        margin-top: 24px;
+      }
+      .mt-10 {
+        margin-top: 40px;
+      }
+
+      /* REVEAL */
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-36px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal-left.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(36px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal-right.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .d1 {
+        transition-delay: 0.1s;
+      }
+      .d2 {
+        transition-delay: 0.2s;
+      }
+      .d3 {
+        transition-delay: 0.3s;
+      }
+      .d4 {
+        transition-delay: 0.4s;
+      }
+      .d5 {
+        transition-delay: 0.5s;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        transition:
+          background 0.4s,
+          box-shadow 0.4s;
+        padding: 0 40px;
+      }
+      nav.scrolled {
+        background: var(--navy-deeper);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+      }
+      .nav-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 80px;
+      }
+      .nav-logo img {
+        height: 50px;
+        width: auto;
+        object-fit: contain;
+
+        transition: opacity 0.3s;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.88);
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 4px;
+        transition: color 0.3s;
+      }
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 1.5px;
+        background: var(--sky);
+        transition: width 0.3s ease;
+      }
+      .nav-links a:hover {
+        color: white;
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        background: linear-gradient(
+          135deg,
+          #0a2255 0%,
+          #1b4fa8 55%,
+          #0f3278 100%
+        );
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      }
+      #hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(
+            circle at 20% 50%,
+            rgba(91, 184, 232, 0.12) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(135, 206, 235, 0.08) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 60% 80%,
+            rgba(10, 34, 85, 0.5) 0%,
+            transparent 50%
+          );
+        animation: heroGlow 8s ease-in-out infinite alternate;
+      }
+      #hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 60px 60px;
+        mask-image: radial-gradient(
+          ellipse at 50% 50%,
+          black 20%,
+          transparent 80%
+        );
+      }
+      @keyframes heroGlow {
+        0% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .hero-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 130px 40px 70px;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(91, 184, 232, 0.55);
+        padding: 8px 20px;
+        border-radius: 50px;
+        margin-bottom: 30px;
+        width: fit-content;
+        animation: fadeUp 0.8s 0.3s ease both;
+      }
+      .hero-tag::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--sky);
+        animation: pulse 2s infinite;
+      }
+      .hero-tag span {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--sky);
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.7);
+        }
+      }
+      #hero h1 {
+        color: white;
+        max-width: 720px;
+        animation: fadeUp 0.9s 0.5s ease both;
+      }
+      #hero h1 em {
+        color: var(--sky-light);
+        font-style: italic;
+      }
+      .hero-sub {
+        font-size: 18px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.75);
+        max-width: 540px;
+        margin: 26px 0 42px;
+        animation: fadeUp 0.9s 0.7s ease both;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        animation: fadeUp 0.9s 0.9s ease both;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 130px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        z-index: 3;
+        animation: fadeIn 1s 1.5s ease both;
+      }
+      .scroll-hint span {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .scroll-arrow {
+        width: 22px;
+        height: 22px;
+        border-right: 1.5px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
+        transform: rotate(45deg);
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: rotate(45deg) translateY(0);
+        }
+        50% {
+          transform: rotate(45deg) translateY(6px);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .hero-stats {
+        display: flex;
+        align-items: stretch;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        z-index: 2;
+        animation: fadeUp 0.9s 1.1s ease both;
+      }
+      .stat-item {
+        flex: 1;
+        padding: 28px 20px;
+        text-align: center;
+        position: relative;
+      }
+      .stat-item:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 20%;
+        bottom: 20%;
+        width: 1px;
+        background: rgba(91, 184, 232, 0.3);
+      }
+      .stat-num {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 44px;
+        font-weight: 700;
+        color: var(--sky-light);
+        line-height: 1;
+        display: block;
+      }
+      .stat-label {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+        margin-top: 6px;
+        display: block;
+      }
+
+      /* ── QUOTE STRIP ── */
+      #quote-strip {
+        background: var(--navy);
+        padding: 72px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      #quote-strip::before {
+        content: '"';
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 220px;
+        color: rgba(91, 184, 232, 0.05);
+        pointer-events: none;
+        line-height: 1;
+      }
+      .q-mark {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 80px;
+        color: var(--sky);
+        line-height: 0.5;
+        display: block;
+        margin-bottom: 18px;
+        opacity: 0.55;
+      }
+      #quote-strip blockquote {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(19px, 2.5vw, 30px);
+        font-style: italic;
+        font-weight: 300;
+        color: white;
+        max-width: 740px;
+        margin: 0 auto;
+        line-height: 1.75;
+      }
+      #quote-strip cite {
+        display: block;
+        margin-top: 22px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.42);
+        font-style: normal;
+      }
+      .q-divider {
+        width: 50px;
+        height: 1.5px;
+        background: var(--sky);
+        margin: 16px auto 0;
+      }
+
+      /* ── GET INVOLVED ── */
+      #get-involved {
+        background: var(--cream);
+      }
+      .cards-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .involve-card {
+        border-radius: 20px;
+        padding: 52px 46px;
+        position: relative;
+        overflow: hidden;
+      }
+      .involve-card.dark {
+        background: var(--navy);
+        background-image: radial-gradient(
+          circle at 80% 20%,
+          rgba(91, 184, 232, 0.13) 0%,
+          transparent 60%
+        );
+      }
+      .involve-card.light {
+        background: white;
+        border: 1.5px solid rgba(91, 184, 232, 0.3);
+        box-shadow: 0 8px 40px rgba(27, 79, 168, 0.08);
+      }
+      .card-icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 26px;
+      }
+      .card-icon svg {
+        width: 100%;
+        height: 100%;
+      }
+      .involve-card h3 {
+        margin-bottom: 14px;
+      }
+      .involve-card.dark h3 {
+        color: white;
+      }
+      .involve-card.light h3 {
+        color: var(--navy);
+      }
+      .involve-card.dark p {
+        color: rgba(255, 255, 255, 0.72);
+      }
+      .involve-card.light p {
+        color: var(--gray);
+      }
+      .stat-highlight {
+        margin: 22px 0;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 21px;
+        font-weight: 600;
+        color: var(--sky-light);
+        font-style: italic;
+      }
+      .card-quote {
+        margin: 22px 0;
+        padding-left: 20px;
+        border-left: 3px solid rgba(27, 79, 168, 0.3);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 19px;
+        font-style: italic;
+        color: var(--gray);
+        line-height: 1.65;
+      }
+
+      /* ── MISSION ── */
+      #mission {
+        background: white;
+      }
+      .split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .mission-img-wrap {
+        position: relative;
+      }
+      .mission-img-wrap::before {
+        content: '';
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        right: 20px;
+        bottom: 20px;
+        border: 2px solid rgba(91, 184, 232, 0.25);
+        border-radius: 16px;
+        z-index: 0;
+      }
+      .mission-img {
+        width: 100%;
+        aspect-ratio: 4/5;
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+        background: linear-gradient(
+          135deg,
+          #1b4fa8 0%,
+          #3a9ed4 50%,
+          #87ceeb 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mission-img-placeholder {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        padding: 40px;
+      }
+      .mission-img-placeholder p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .img-badge {
+        position: absolute;
+        bottom: -18px;
+        right: -18px;
+        z-index: 2;
+        background: var(--navy);
+        color: white;
+        padding: 16px 22px;
+        border-radius: 12px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(27, 79, 168, 0.4);
+      }
+      .img-badge strong {
+        display: block;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: var(--sky-light);
+      }
+      .mission-text h2 {
+        color: var(--navy);
+        margin-bottom: 18px;
+      }
+      .mission-text p {
+        margin-bottom: 18px;
+      }
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin: 32px 0;
+      }
+      .pillar {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 18px;
+        border-radius: 12px;
+        background: var(--cream);
+        border: 1px solid rgba(91, 184, 232, 0.18);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .pillar:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(27, 79, 168, 0.1);
+      }
+      .pillar-icon {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        background: var(--navy);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 15px;
+      }
+      .pillar-text strong {
+        display: block;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 3px;
+      }
+      .pillar-text span {
+        font-size: 13px;
+        color: var(--gray);
+        line-height: 1.5;
+      }
+      .text-link {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--sky-mid);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: gap 0.3s;
+      }
+      .text-link:hover {
+        gap: 14px;
+      }
+
+      /* ── TESTIMONIALS ── */
+      #testimonials {
+        background: var(--navy-deeper);
+        background-image:
+          radial-gradient(
+            ellipse at 30% 50%,
+            rgba(10, 34, 85, 0.7) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 30%,
+            rgba(91, 184, 232, 0.07) 0%,
+            transparent 50%
+          );
+      }
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 52px;
+      }
+      .t-card-outer {
+        background: var(--glass);
+        border: 1px solid var(--glass-b);
+        border-radius: 16px;
+        padding: 38px 34px;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .t-card-outer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--sky),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .t-card-outer:hover {
+        transform: translateY(-6px);
+        border-color: rgba(91, 184, 232, 0.35);
+      }
+      .t-card-outer:hover::before {
+        opacity: 1;
+      }
+      .t-qmark {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 78px;
+        line-height: 0.6;
+        color: var(--sky);
+        opacity: 0.45;
+        margin-bottom: 18px;
+        display: block;
+      }
+      .t-text {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 18px;
+        font-style: italic;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.75;
+        margin-bottom: 26px;
+      }
+      .t-divider {
+        width: 36px;
+        height: 1px;
+        background: var(--sky);
+        margin-bottom: 22px;
+      }
+      .t-author {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .t-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 2px solid var(--sky);
+        background: linear-gradient(135deg, var(--navy), var(--sky-mid));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+      }
+      .t-name {
+        font-family: 'Lato', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: white;
+      }
+      .t-role {
+        font-family: 'Lato', sans-serif;
+        font-size: 12px;
+        color: var(--sky);
+        margin-top: 2px;
+      }
+
+      /* ── HISTORY ── */
+      #history {
+        background: var(--cream);
+      }
+      .timeline {
+        position: relative;
+        margin: 56px 0;
+        padding-bottom: 32px;
+      }
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          var(--sky),
+          rgba(91, 184, 232, 0.1)
+        );
+        transform: translateX(-50%);
+      }
+      .tl-item {
+        display: flex;
+        gap: 60px;
+        margin-bottom: 44px;
+        align-items: flex-start;
+      }
+      .tl-item:nth-child(even) {
+        flex-direction: row-reverse;
+      }
+      .tl-card {
+        flex: 1;
+        background: white;
+        border-radius: 14px;
+        padding: 26px 30px;
+        box-shadow: 0 4px 20px rgba(27, 79, 168, 0.08);
+        border: 1px solid rgba(91, 184, 232, 0.15);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .tl-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 36px rgba(27, 79, 168, 0.14);
+      }
+      .tl-year {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--sky-mid);
+        margin-bottom: 6px;
+      }
+      .tl-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .tl-desc {
+        font-size: 14px;
+        color: var(--gray);
+        line-height: 1.7;
+      }
+      .tl-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--sky-mid);
+        border: 3px solid var(--cream);
+        box-shadow: 0 0 0 3px var(--sky-mid);
+        flex-shrink: 0;
+        margin-top: 30px;
+        position: relative;
+        z-index: 1;
+      }
+      .tl-spacer {
+        flex: 1;
+      }
+      .counters-band {
+        background: var(--navy);
+        margin: 0 -40px;
+        padding: 60px 80px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        text-align: center;
+      }
+      .counter-num {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 60px;
+        font-weight: 700;
+        color: var(--sky-light);
+        line-height: 1;
+        display: block;
+      }
+      .counter-label {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 8px;
+        display: block;
+      }
+
+      /* ── WHERE WE SERVE ── */
+      #serve {
+        background: white;
+      }
+      .locations-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 50px;
+      }
+      .loc-card {
+        border: 1px solid rgba(27, 79, 168, 0.1);
+        border-top: 3px solid var(--sky-mid);
+        border-radius: 14px;
+        padding: 28px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        background: white;
+      }
+      .loc-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 36px rgba(27, 79, 168, 0.12);
+      }
+      .loc-num {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 40px;
+        font-weight: 700;
+        color: rgba(91, 184, 232, 0.25);
+        line-height: 1;
+        margin-bottom: 10px;
+      }
+      .loc-city {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--navy);
+      }
+      .loc-state {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sky-mid);
+        margin: 6px 0;
+      }
+      .loc-region {
+        font-size: 13px;
+        color: var(--gray);
+      }
+
+      /* ── EVENTS ── */
+      #events {
+        background: var(--cream);
+      }
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 50px;
+      }
+      .ev-card {
+        background: white;
+        border-radius: 16px;
+        border-left: 4px solid var(--sky-mid);
+        padding: 30px 26px;
+        box-shadow: 0 4px 16px rgba(27, 79, 168, 0.07);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        overflow: hidden;
+      }
+      .ev-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 48px rgba(27, 79, 168, 0.14);
+      }
+      .ev-date {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--navy);
+        color: white;
+        width: 54px;
+        height: 62px;
+        border-radius: 10px;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .ev-month {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--sky-light);
+      }
+      .ev-day {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1;
+        color: white;
+      }
+      .ev-tag {
+        display: inline-block;
+        margin-bottom: 12px;
+        background: rgba(27, 79, 168, 0.1);
+        color: var(--navy);
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .ev-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+      .ev-loc {
+        font-size: 13px;
+        color: var(--gray);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .ev-desc {
+        font-size: 14px;
+        color: var(--gray);
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+
+      /* ── PRAYER ── */
+      #prayer {
+        background: var(--navy);
+        background-image:
+          radial-gradient(
+            ellipse at 10% 80%,
+            rgba(91, 184, 232, 0.09) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 90% 20%,
+            rgba(10, 34, 85, 0.6) 0%,
+            transparent 50%
+          );
+      }
+      .prayer-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .prayer-text h2 {
+        color: white;
+        margin-bottom: 18px;
+      }
+      .prayer-text > p {
+        color: rgba(255, 255, 255, 0.72);
+        margin-bottom: 20px;
+      }
+      .prayer-verses {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 32px;
+      }
+      .verse {
+        padding: 18px 18px 18px 24px;
+        border-left: 2px solid var(--sky);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 0 10px 10px 0;
+      }
+      .verse p {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 17px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.82);
+        margin-bottom: 6px;
+        line-height: 1.6;
+      }
+      .verse cite {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--sky);
+        font-style: normal;
+      }
+      .prayer-form-wrap {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 42px;
+      }
+      .form-row {
+        margin-bottom: 16px;
+      }
+      .form-row label {
+        display: block;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 8px;
+      }
+      .form-row input,
+      .form-row textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 13px 16px;
+        font-family: 'Lato', sans-serif;
+        font-size: 15px;
+        color: white;
+        outline: none;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .form-row input::placeholder,
+      .form-row textarea::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .form-row input:focus,
+      .form-row textarea:focus {
+        border-color: var(--sky);
+        box-shadow: 0 0 0 3px rgba(91, 184, 232, 0.2);
+      }
+      .form-row textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .form-note {
+        font-family: 'Lato', sans-serif;
+        font-style: italic;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 14px;
+        line-height: 1.6;
+      }
+
+      /* ── NEWS ── */
+      #news {
+        background: white;
+      }
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+        margin-top: 50px;
+      }
+      .news-card {
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(27, 79, 168, 0.07);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        background: white;
+        border: 1px solid rgba(27, 79, 168, 0.06);
+      }
+      .news-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(27, 79, 168, 0.14);
+      }
+      .news-img {
+        height: 200px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+      }
+      .news-img.c1 {
+        background: linear-gradient(135deg, #1b4fa8, #3a9ed4);
+      }
+      .news-img.c2 {
+        background: linear-gradient(135deg, #0f3278, #1b4fa8);
+      }
+      .news-img.c3 {
+        background: linear-gradient(135deg, #1b4fa8, #87ceeb);
+      }
+      .news-img .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(27, 79, 168, 0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+      }
+      .news-card:hover .news-img .overlay {
+        background: rgba(27, 79, 168, 0.55);
+      }
+      .news-img .overlay span {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: white;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      .news-card:hover .news-img .overlay span {
+        opacity: 1;
+        transform: none;
+      }
+      .news-body {
+        padding: 26px;
+      }
+      .news-tag {
+        display: inline-block;
+        margin-bottom: 10px;
+        background: var(--navy);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .news-date {
+        font-size: 12px;
+        color: var(--gray);
+        margin-bottom: 8px;
+      }
+      .news-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 21px;
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1.3;
+        margin-bottom: 10px;
+        transition: color 0.3s;
+      }
+      .news-card:hover .news-title {
+        color: var(--sky-mid);
+      }
+      .news-excerpt {
+        font-size: 14px;
+        color: var(--gray);
+        line-height: 1.65;
+        margin-bottom: 16px;
+      }
+
+      /* ── NEWSLETTER ── */
+      #newsletter {
+        background: linear-gradient(
+          135deg,
+          #0a2255 0%,
+          #1b4fa8 50%,
+          #0f3278 100%
+        );
+        padding: 100px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      #newsletter::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle at 50% 50%,
+          rgba(91, 184, 232, 0.09) 0%,
+          transparent 60%
+        );
+      }
+      .nl-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(91, 184, 232, 0.18);
+        border: 1px solid rgba(91, 184, 232, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 26px;
+        font-size: 28px;
+        position: relative;
+        z-index: 1;
+      }
+      #newsletter h2 {
+        color: white;
+        margin-bottom: 14px;
+        position: relative;
+        z-index: 1;
+      }
+      #newsletter > p {
+        color: rgba(255, 255, 255, 0.68);
+        max-width: 480px;
+        margin: 0 auto 38px;
+        position: relative;
+        z-index: 1;
+      }
+      .subscribe-form {
+        display: flex;
+        max-width: 520px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        border-radius: 50px;
+        overflow: hidden;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+      }
+      .subscribe-form input {
+        flex: 1;
+        padding: 17px 26px;
+        font-family: 'Lato', sans-serif;
+        font-size: 15px;
+        border: none;
+        outline: none;
+        background: white;
+        color: var(--charcoal);
+      }
+      .subscribe-form input::placeholder {
+        color: #aaa;
+      }
+      .subscribe-form button {
+        padding: 17px 30px;
+        background: var(--navy-dark);
+        color: white;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s;
+        white-space: nowrap;
+      }
+      .subscribe-form button:hover {
+        background: var(--navy-deeper);
+      }
+      .subscribe-note {
+        font-size: 12px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.38);
+        margin-top: 14px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-deeper);
+        padding: 80px 40px 0;
+        border-top: 1px solid rgba(91, 184, 232, 0.18);
+      }
+      .footer-grid {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 56px;
+        padding-bottom: 56px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.48);
+        line-height: 1.75;
+        margin: 16px 0 22px;
+      }
+      .footer-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-contact span {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .footer-socials {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .social-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(91, 184, 232, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 13px;
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        transition: all 0.3s;
+      }
+      .social-btn:hover {
+        background: var(--sky-mid);
+        border-color: var(--sky-mid);
+        color: white;
+        transform: translateY(-2px);
+      }
+      .footer-col h4 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--sky);
+        margin-bottom: 20px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col ul li a {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.58);
+        text-decoration: none;
+        transition:
+          color 0.3s,
+          padding-left 0.3s;
+        display: block;
+      }
+      .footer-col ul li a:hover {
+        color: var(--sky-light);
+        padding-left: 6px;
+      }
+      .footer-donate-text {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.58);
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+      .donate-chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .chip {
+        padding: 8px 16px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.65);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .chip:hover,
+      .chip.active {
+        background: var(--sky-mid);
+        border-color: var(--sky-mid);
+        color: white;
+      }
+      .footer-bottom {
+        max-width: 1240px;
+        margin: 0 auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 24px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-bottom p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.32);
+        line-height: 1;
+      }
+      .footer-bottom-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-bottom-links a {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.28);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-bottom-links a:hover {
+        color: var(--sky-light);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 1024px) {
+        .cards-2col,
+        .split-layout,
+        .prayer-inner {
+          grid-template-columns: 1fr;
+        }
+        .testimonial-grid,
+        .locations-grid,
+        .events-grid,
+        .news-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+        }
+        .counters-band {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .timeline::before {
+          display: none;
+        }
+        .tl-item,
+        .tl-item:nth-child(even) {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .tl-dot,
+        .tl-spacer {
+          display: none;
+        }
+      }
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 20px;
+        }
+        nav {
+          padding: 0 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero-content {
+          padding: 100px 20px 60px;
+        }
+        .hero-stats {
+          flex-wrap: wrap;
+        }
+        .stat-item {
+          min-width: 50%;
+        }
+        .testimonial-grid,
+        .locations-grid,
+        .events-grid,
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .pillars-grid {
+          grid-template-columns: 1fr;
+        }
+        .subscribe-form {
+          flex-direction: column;
+          border-radius: 12px;
+          overflow: visible;
+        }
+        .subscribe-form input {
+          border-radius: 10px;
+        }
+        .subscribe-form button {
+          border-radius: 10px;
+        }
+        .counters-band {
+          margin: 0;
+          padding: 40px 20px;
+        }
+        .section-pad {
+          padding: 70px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <img src="./images/logo-white-bg.png" />
+        </a>
+        <ul class="nav-links">
+          <li><a href="#mission">About Us</a></li>
+          <li><a href="#serve">Where We Serve</a></li>
+          <li><a href="#apostolates">Apostolates</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#prayer">Vocations</a></li>
+        </ul>
+        <a href="#donate" class="btn btn-sky">Donate Now</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span>Faith &nbsp;·&nbsp; Service &nbsp;·&nbsp; Compassion</span>
+        </div>
+        <h1>Transforming <em>Lives</em><br />Through Faith<br />and Service</h1>
+        <p class="hero-sub">
+          Faithful to Gospel values, we commit ourselves to the transformation
+          of lives through prophetic witness, community living, and apostolic
+          ministry — with a special option for the poor, women, and children.
+        </p>
+        <div class="hero-btns">
+          <a href="#donate" class="btn btn-sky">Donate Now ↗</a>
+          <a href="#prayer" class="btn btn-outline-white">Request Prayer</a>
+          <a href="#mission" class="btn btn-outline-white">Learn More</a>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="90">0</span
+          ><span class="stat-label">Years of Service</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="20">0</span
+          ><span class="stat-label">Countries Served</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="500">0</span
+          ><span class="stat-label">Sisters Worldwide</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">1931</span
+          ><span class="stat-label">Year Founded</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE STRIP -->
+    <section id="quote-strip">
+      <div class="container">
+        <div class="reveal">
+          <span class="q-mark">"</span>
+          <blockquote>
+            Your life and action all through the day should reflect God's
+            presence in you.
+          </blockquote>
+          <div class="q-divider"></div>
+          <cite>— Mother Mary Charles Magdalen Walker, Foundress</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET INVOLVED -->
+    <section id="get-involved" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Get Involved</span>
+          <h2 style="color: var(--navy)">Two Ways to Make a Difference</h2>
+          <div class="sky-line center"></div>
+          <p>
+            Every act of generosity and every vocation shapes the world God
+            envisions for all of us.
+          </p>
+        </div>
+        <div class="cards-2col">
+          <div class="involve-card dark reveal d1">
+            <div class="card-icon">
+              <svg viewBox="0 0 56 56" fill="none">
+                <path
+                  d="M28 8C20 8 14 14 14 22C14 30 28 48 28 48S42 30 42 22C42 14 36 8 28 8Z"
+                  stroke="#87CEEB"
+                  stroke-width="2"
+                  fill="rgba(91,184,232,0.18)"
+                />
+                <circle cx="28" cy="22" r="6" fill="#87CEEB" />
+              </svg>
+            </div>
+            <span class="eyebrow">Support the Mission</span>
+            <h3>Your Gift Transforms Lives</h3>
+            <p>
+              For over 90 years, your generosity has fueled our mission —
+              feeding the hungry, educating children, and empowering women
+              across 20+ countries. No gift is too small to change a life.
+            </p>
+            <p class="stat-highlight">
+              "$25 feeds a family for an entire week"
+            </p>
+            <a href="#donate" class="btn btn-sky mt-6">Donate Now ↗</a>
+          </div>
+          <div class="involve-card light reveal d2">
+            <div class="card-icon">
+              <svg viewBox="0 0 56 56" fill="none">
+                <path
+                  d="M28 4L28 52M4 28L52 28"
+                  stroke="#1B4FA8"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="28"
+                  cy="28"
+                  r="22"
+                  stroke="#3A9ED4"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <span class="eyebrow dark">Answer the Call</span>
+            <h3 style="color: var(--navy)">Discover Your Vocation</h3>
+            <p>
+              Are you being called to serve? Life as a Handmaid of the Holy
+              Child Jesus is a journey of profound purpose, joyful community,
+              and transformative mission. Come and see.
+            </p>
+            <div class="card-quote">
+              "Behold the Handmaid of the Lord, be it done unto me according to
+              your word."
+            </div>
+            <a href="#" class="btn btn-navy mt-6">Become a Member</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission" class="section-pad">
+      <div class="container">
+        <div class="split-layout">
+          <div class="mission-img-wrap reveal-left">
+            <div class="mission-img">
+              <div class="mission-img-placeholder">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="38"
+                    stroke="rgba(255,255,255,0.3)"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M40 10L40 70M10 40L70 40"
+                    stroke="rgba(255,255,255,0.6)"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="40"
+                    cy="40"
+                    r="12"
+                    fill="rgba(255,255,255,0.2)"
+                    stroke="rgba(255,255,255,0.5)"
+                    stroke-width="1.5"
+                  />
+                </svg>
+                <p>Community &amp; Mission Photography</p>
+              </div>
+            </div>
+            <div class="img-badge"><strong>1931</strong>FOUNDED</div>
+          </div>
+          <div class="mission-text reveal-right">
+            <span class="eyebrow">Who We Are</span>
+            <h2>
+              Faithful to the Gospel.<br />Committed to the
+              <em style="color: var(--sky-mid); font-style: italic"
+                >Vulnerable.</em
+              >
+            </h2>
+            <div class="sky-line"></div>
+            <p>
+              Faithful to Gospel values and the charism of our Foundress, we
+              commit ourselves to the transformation of lives through prophetic
+              witness, community living, participatory leadership, and apostolic
+              ministry — with a special option for the poor, women, and
+              children.
+            </p>
+            <p>
+              The Congregation was founded by Mother Mary Charles Magdalen
+              Walker, a Religious Sister of Charity dedicated to transforming
+              lives through faith and unwavering service to the most vulnerable.
+            </p>
+            <div class="pillars-grid">
+              <div class="pillar">
+                <div class="pillar-icon">✦</div>
+                <div class="pillar-text">
+                  <strong>Prophetic Witness</strong
+                  ><span>Speaking truth through action and presence</span>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">🤲</div>
+                <div class="pillar-text">
+                  <strong>Option for the Poor</strong
+                  ><span>Centering the marginalized in all we do</span>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">🏘</div>
+                <div class="pillar-text">
+                  <strong>Community Living</strong
+                  ><span>Strength through shared purpose and joy</span>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-icon">✝</div>
+                <div class="pillar-text">
+                  <strong>Apostolic Ministry</strong
+                  ><span>Serving God through serving others</span>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="text-link">Learn Our Full History →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow white">Stories of Transformation</span>
+          <h2 style="color: white">Voices From Our Mission</h2>
+          <div class="sky-line center"></div>
+          <p style="color: rgba(255, 255, 255, 0.6)">
+            Real people. Real transformation. God's work through our sisters and
+            community.
+          </p>
+        </div>
+        <div class="testimonial-grid">
+          <div class="t-card-outer reveal d1">
+            <span class="t-qmark">"</span>
+            <p class="t-text">
+              Serving in Houston has shown me that every meal shared is a prayer
+              answered. I have watched God's love multiply through the simplest
+              acts of kindness — and I have never felt more alive in my
+              vocation.
+            </p>
+            <div class="t-divider"></div>
+            <div class="t-author">
+              <div class="t-avatar">SM</div>
+              <div>
+                <div class="t-name">Sister Mary Amaka</div>
+                <div class="t-role">Mission Sister · Houston, TX</div>
+              </div>
+            </div>
+          </div>
+          <div class="t-card-outer reveal d2">
+            <span class="t-qmark">"</span>
+            <p class="t-text">
+              The children we teach are not just students — they are the future
+              the Church is building. Every classroom is a sanctuary and every
+              lesson a seed planted in the Kingdom of God.
+            </p>
+            <div class="t-divider"></div>
+            <div class="t-author">
+              <div class="t-avatar">SG</div>
+              <div>
+                <div class="t-name">Sister Grace Okafor</div>
+                <div class="t-role">Education Apostolate · Washington, DC</div>
+              </div>
+            </div>
+          </div>
+          <div class="t-card-outer reveal d3">
+            <span class="t-qmark">"</span>
+            <p class="t-text">
+              I gave because I believed. I stayed because I witnessed miracles
+              every month. The HHCJ sisters embody everything I pray my own life
+              could reflect — courage, love, and absolute trust in Providence.
+            </p>
+            <div class="t-divider"></div>
+            <div class="t-author">
+              <div class="t-avatar">JA</div>
+              <div>
+                <div class="t-name">James Adeyemi</div>
+                <div class="t-role">Mission Donor &amp; Supporter</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">How It Started</span>
+          <h2 style="color: var(--navy)">A Legacy of Faith Since 1931</h2>
+          <div class="sky-line center"></div>
+          <p>
+            From a single act of courage in Nigeria to a global congregation
+            serving across 20+ nations — this is our story.
+          </p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <div class="tl-card">
+              <div class="tl-year">1931</div>
+              <div class="tl-title">The Founding</div>
+              <p class="tl-desc">
+                Mother Mary Charles Magdalen Walker founds the Congregation in
+                Nigeria — driven by a vision to serve the most vulnerable with
+                unwavering love and faith.
+              </p>
+            </div>
+            <div class="tl-dot"></div>
+            <div class="tl-spacer"></div>
+          </div>
+          <div class="tl-item reveal d1">
+            <div class="tl-spacer"></div>
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <div class="tl-year">1950s</div>
+              <div class="tl-title">Expansion Across West Africa</div>
+              <p class="tl-desc">
+                The congregation grows rapidly across Nigeria and neighboring
+                countries, establishing schools, clinics, and apostolates
+                serving thousands of families.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal d2">
+            <div class="tl-card">
+              <div class="tl-year">1970s</div>
+              <div class="tl-title">International Mission Begins</div>
+              <p class="tl-desc">
+                HHCJ's mission extends beyond Africa, reaching new continents
+                with the same spirit of service and the Gospel values that
+                define the congregation's identity.
+              </p>
+            </div>
+            <div class="tl-dot"></div>
+            <div class="tl-spacer"></div>
+          </div>
+          <div class="tl-item reveal d3">
+            <div class="tl-spacer"></div>
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <div class="tl-year">Today</div>
+              <div class="tl-title">USA Province &amp; Beyond</div>
+              <p class="tl-desc">
+                With 6 active communities across Texas, Florida, and Washington
+                DC, and sisters serving in 20+ countries, the mission continues
+                to grow — one transformed life at a time.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="counters-band reveal">
+          <div>
+            <span class="counter-num" data-target="1931">1931</span
+            ><span class="counter-label">Year Founded</span>
+          </div>
+          <div>
+            <span class="counter-num" data-target="20">20+</span
+            ><span class="counter-label">Countries Served</span>
+          </div>
+          <div>
+            <span class="counter-num" data-target="500">500+</span
+            ><span class="counter-label">Sisters Worldwide</span>
+          </div>
+          <div>
+            <span class="counter-num" data-target="90">90+</span
+            ><span class="counter-label">Years of Mission</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHERE WE SERVE -->
+    <section id="serve" class="section-pad" style="background: white">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Our Presence</span>
+          <h2 style="color: var(--navy)">Serving Across America</h2>
+          <div class="sky-line center"></div>
+          <p>
+            From the Gulf Coast to the nation's capital, our sisters bring the
+            mission to every community they touch.
+          </p>
+        </div>
+        <div class="locations-grid">
+          <div class="loc-card reveal d1">
+            <div class="loc-num">01</div>
+            <div class="loc-city">Pearland</div>
+            <div class="loc-state">Texas · USA Province</div>
+            <div class="loc-region">Gulf Coast Community</div>
+          </div>
+          <div class="loc-card reveal d2">
+            <div class="loc-num">02</div>
+            <div class="loc-city">Houston</div>
+            <div class="loc-state">Texas · USA Province</div>
+            <div class="loc-region">Metropolitan Community</div>
+          </div>
+          <div class="loc-card reveal d3">
+            <div class="loc-num">03</div>
+            <div class="loc-city">South Houston</div>
+            <div class="loc-state">Texas · USA Province</div>
+            <div class="loc-region">Southern District</div>
+          </div>
+          <div class="loc-card reveal d4">
+            <div class="loc-num">04</div>
+            <div class="loc-city">Galveston</div>
+            <div class="loc-state">Texas · USA Province</div>
+            <div class="loc-region">Island City Community</div>
+          </div>
+          <div class="loc-card reveal d5">
+            <div class="loc-num">05</div>
+            <div class="loc-city">New Port Richey</div>
+            <div class="loc-state">Florida · USA Province</div>
+            <div class="loc-region">Gulf Shore Community</div>
+          </div>
+          <div class="loc-card reveal d1">
+            <div class="loc-num">06</div>
+            <div class="loc-city">Washington</div>
+            <div class="loc-state">D.C. · USA Province</div>
+            <div class="loc-region">The Capital Community</div>
+          </div>
+        </div>
+        <div class="text-center mt-10 reveal">
+          <a href="#" class="btn btn-outline-navy">View All Locations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- APOSTOLATES -->
+    <section
+      id="apostolates"
+      class="section-pad"
+      style="background: var(--cream)"
+    >
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Our Apostolates</span>
+          <h2 style="color: var(--navy)">Mission in Action</h2>
+          <div class="sky-line center"></div>
+          <p>
+            Through education, healthcare, and pastoral care, our sisters serve
+            the full spectrum of human need with the love of Christ.
+          </p>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+          "
+        >
+          <div
+            class="reveal d1"
+            style="
+              background: white;
+              border-radius: 16px;
+              padding: 36px 28px;
+              border-top: 3px solid var(--sky-mid);
+              box-shadow: 0 4px 20px rgba(27, 79, 168, 0.07);
+              text-align: center;
+              transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+            "
+            onmouseover="
+              this.style.transform = 'translateY(-5px)';
+              this.style.boxShadow = '0 16px 40px rgba(27,79,168,.14)';
+            "
+            onmouseout="
+              this.style.transform = '';
+              this.style.boxShadow = '0 4px 20px rgba(27,79,168,.07)';
+            "
+          >
+            <div
+              style="
+                width: 60px;
+                height: 60px;
+                background: var(--navy);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+                font-size: 26px;
+              "
+            >
+              🎓
+            </div>
+            <h3 style="color: var(--navy); margin-bottom: 12px">Education</h3>
+            <p style="font-size: 15px">
+              Running schools and literacy programs that empower children and
+              adults — especially women — with knowledge and tools to transform
+              their communities.
+            </p>
+          </div>
+          <div
+            class="reveal d2"
+            style="
+              background: white;
+              border-radius: 16px;
+              padding: 36px 28px;
+              border-top: 3px solid var(--sky-mid);
+              box-shadow: 0 4px 20px rgba(27, 79, 168, 0.07);
+              text-align: center;
+              transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+            "
+            onmouseover="
+              this.style.transform = 'translateY(-5px)';
+              this.style.boxShadow = '0 16px 40px rgba(27,79,168,.14)';
+            "
+            onmouseout="
+              this.style.transform = '';
+              this.style.boxShadow = '0 4px 20px rgba(27,79,168,.07)';
+            "
+          >
+            <div
+              style="
+                width: 60px;
+                height: 60px;
+                background: var(--navy);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+                font-size: 26px;
+              "
+            >
+              🏥
+            </div>
+            <h3 style="color: var(--navy); margin-bottom: 12px">Healthcare</h3>
+            <p style="font-size: 15px">
+              Providing medical care, health education, and healing ministry to
+              underserved communities across the USA and in our international
+              missions.
+            </p>
+          </div>
+          <div
+            class="reveal d3"
+            style="
+              background: white;
+              border-radius: 16px;
+              padding: 36px 28px;
+              border-top: 3px solid var(--sky-mid);
+              box-shadow: 0 4px 20px rgba(27, 79, 168, 0.07);
+              text-align: center;
+              transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+            "
+            onmouseover="
+              this.style.transform = 'translateY(-5px)';
+              this.style.boxShadow = '0 16px 40px rgba(27,79,168,.14)';
+            "
+            onmouseout="
+              this.style.transform = '';
+              this.style.boxShadow = '0 4px 20px rgba(27,79,168,.07)';
+            "
+          >
+            <div
+              style="
+                width: 60px;
+                height: 60px;
+                background: var(--navy);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+                font-size: 26px;
+              "
+            >
+              ⛪
+            </div>
+            <h3 style="color: var(--navy); margin-bottom: 12px">
+              Pastoral Care
+            </h3>
+            <p style="font-size: 15px">
+              Walking alongside the sick, the grieving, and the marginalized —
+              offering spiritual companionship, sacramental ministry, and the
+              healing presence of God's love.
+            </p>
+          </div>
+        </div>
+        <div class="text-center mt-10 reveal">
+          <a href="#" class="btn btn-outline-navy"
+            >Learn About All Apostolates</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section-pad" style="background: white">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Upcoming Events</span>
+          <h2 style="color: var(--navy)">Join Us in Mission and Prayer</h2>
+          <div class="sky-line center"></div>
+          <p>
+            Be part of our gatherings, fundraisers, prayer vigils, and community
+            celebrations.
+          </p>
+        </div>
+        <div class="events-grid">
+          <div class="ev-card reveal d1">
+            <div class="ev-date">
+              <span class="ev-month">Apr</span><span class="ev-day">12</span>
+            </div>
+            <div class="ev-tag">Fundraiser</div>
+            <div class="ev-title">Annual Mission Gala</div>
+            <div class="ev-loc">📍 Houston, TX</div>
+            <p class="ev-desc">
+              An elegant evening celebrating 90+ years of mission, community,
+              and transformed lives — with dinner, awards, and stories from the
+              field.
+            </p>
+            <a href="#" class="text-link">View Details →</a>
+          </div>
+          <div class="ev-card reveal d2">
+            <div class="ev-date">
+              <span class="ev-month">May</span><span class="ev-day">03</span>
+            </div>
+            <div class="ev-tag">Vocations</div>
+            <div class="ev-title">Vocations Open Day</div>
+            <div class="ev-loc">📍 Washington, DC</div>
+            <p class="ev-desc">
+              A discernment retreat for young women feeling called to religious
+              life. Meet our sisters, pray with us, and discover God's plan for
+              your life.
+            </p>
+            <a href="#" class="text-link">View Details →</a>
+          </div>
+          <div class="ev-card reveal d3">
+            <div class="ev-date">
+              <span class="ev-month">May</span><span class="ev-day">24</span>
+            </div>
+            <div class="ev-tag">Prayer</div>
+            <div class="ev-title">Community Prayer Vigil</div>
+            <div class="ev-loc">📍 Galveston, TX</div>
+            <p class="ev-desc">
+              Our monthly intercessory prayer gathering open to the entire
+              community. Submit your intentions in advance and join us for Mass
+              and adoration.
+            </p>
+            <a href="#" class="text-link">View Details →</a>
+          </div>
+        </div>
+        <div class="text-center mt-10 reveal">
+          <a href="#" class="btn btn-outline-navy">View All Events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRAYER REQUEST -->
+    <section id="prayer" class="section-pad">
+      <div class="container">
+        <div class="prayer-inner">
+          <div class="prayer-text reveal-left">
+            <span class="eyebrow">Intercession</span>
+            <h2>
+              We Pray
+              <em style="color: var(--sky-light); font-style: italic"
+                >With You</em
+              >
+            </h2>
+            <div class="sky-line"></div>
+            <p>
+              Our sisters lift up every prayer request in daily Mass and
+              communal prayer. Submit your intention and know that you are not
+              alone — you are held in the hearts of our entire congregation.
+            </p>
+            <p>
+              All submissions are treated with complete confidentiality and
+              lifted in prayer by our community of sisters across all our
+              locations.
+            </p>
+            <div class="prayer-verses">
+              <div class="verse">
+                <p>
+                  "Ask and it shall be given to you; seek and you shall find."
+                </p>
+                <cite>Matthew 7:7</cite>
+              </div>
+              <div class="verse">
+                <p>
+                  "Do not be anxious about anything, but in every situation, by
+                  prayer and petition, present your requests to God."
+                </p>
+                <cite>Philippians 4:6</cite>
+              </div>
+            </div>
+          </div>
+          <div class="prayer-form-wrap reveal-right">
+            <span class="eyebrow">Submit Your Intention</span>
+            <div class="form-row">
+              <label>Your Name</label
+              ><input type="text" placeholder="Your full name" />
+            </div>
+            <div class="form-row">
+              <label>Email Address</label
+              ><input type="email" placeholder="your@email.com" />
+            </div>
+            <div class="form-row">
+              <label>Prayer Intention</label
+              ><textarea
+                placeholder="Share your prayer intention with our sisters..."
+              ></textarea>
+            </div>
+            <button
+              class="btn btn-sky"
+              style="width: 100%; justify-content: center"
+            >
+              Submit Prayer Request
+            </button>
+            <p class="form-note">
+              All submissions are treated with complete confidentiality and
+              lifted in prayer by our community.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATE -->
+    <section id="donate" class="section-pad" style="background: white">
+      <div class="container">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+          "
+        >
+          <div class="reveal-left">
+            <span class="eyebrow">Make a Difference</span>
+            <h2 style="color: var(--navy)">
+              Every Gift Changes
+              <em style="color: var(--sky-mid); font-style: italic">Lives</em>
+            </h2>
+            <div class="sky-line"></div>
+            <p>
+              Your generous donation directly funds the education, healthcare,
+              and pastoral programs that our sisters carry out daily — in
+              Houston, Washington DC, and across 20+ countries worldwide.
+            </p>
+            <p style="margin-top: 16px">
+              Whether it is a one-time gift or monthly giving, every
+              contribution matters. Together, we are the hands and feet of
+              Christ in the world.
+            </p>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                margin-top: 32px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 14px;
+                  padding: 16px 20px;
+                  background: var(--cream);
+                  border-radius: 12px;
+                  border-left: 3px solid var(--sky-mid);
+                "
+              >
+                <span style="font-size: 24px">🍽️</span>
+                <div>
+                  <strong
+                    style="
+                      font-family: 'Montserrat', sans-serif;
+                      font-size: 13px;
+                      color: var(--navy);
+                    "
+                    >$25</strong
+                  >
+                  <span style="font-size: 14px; color: var(--gray)"
+                    >feeds a family for a full week</span
+                  >
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 14px;
+                  padding: 16px 20px;
+                  background: var(--cream);
+                  border-radius: 12px;
+                  border-left: 3px solid var(--sky-mid);
+                "
+              >
+                <span style="font-size: 24px">📚</span>
+                <div>
+                  <strong
+                    style="
+                      font-family: 'Montserrat', sans-serif;
+                      font-size: 13px;
+                      color: var(--navy);
+                    "
+                    >$50</strong
+                  >
+                  <span style="font-size: 14px; color: var(--gray)"
+                    >buys school supplies for 5 children</span
+                  >
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 14px;
+                  padding: 16px 20px;
+                  background: var(--cream);
+                  border-radius: 12px;
+                  border-left: 3px solid var(--sky-mid);
+                "
+              >
+                <span style="font-size: 24px">🏥</span>
+                <div>
+                  <strong
+                    style="
+                      font-family: 'Montserrat', sans-serif;
+                      font-size: 13px;
+                      color: var(--navy);
+                    "
+                    >$100</strong
+                  >
+                  <span style="font-size: 14px; color: var(--gray)"
+                    >provides medical care for a month</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="reveal-right"
+            style="
+              background: var(--navy);
+              border-radius: 20px;
+              padding: 48px;
+              background-image: radial-gradient(
+                circle at 80% 20%,
+                rgba(91, 184, 232, 0.12) 0%,
+                transparent 60%
+              );
+            "
+          >
+            <span class="eyebrow">Choose an Amount</span>
+            <div class="donate-chips" style="margin-bottom: 24px">
+              <div class="chip active" onclick="selectChip(this)">$25</div>
+              <div class="chip" onclick="selectChip(this)">$50</div>
+              <div class="chip" onclick="selectChip(this)">$100</div>
+              <div class="chip" onclick="selectChip(this)">$250</div>
+              <div class="chip" onclick="selectChip(this)">Custom</div>
+            </div>
+            <div class="form-row">
+              <label>Full Name</label
+              ><input type="text" placeholder="Your full name" />
+            </div>
+            <div class="form-row">
+              <label>Email</label
+              ><input type="email" placeholder="your@email.com" />
+            </div>
+            <div class="form-row">
+              <label>Card Number</label>
+              <input type="text" placeholder="1234 5678 9012 3456" />
+            </div>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"
+            >
+              <div class="form-row">
+                <label>Expiry</label><input type="text" placeholder="MM / YY" />
+              </div>
+              <div class="form-row">
+                <label>CVV</label><input type="text" placeholder="•••" />
+              </div>
+            </div>
+            <button
+              class="btn btn-sky"
+              style="width: 100%; justify-content: center; margin-top: 8px"
+            >
+              Give Now — Transform a Life ↗
+            </button>
+            <p class="form-note" style="text-align: center">
+              🔒 Secure &amp; encrypted. All donations are tax-deductible.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="section-pad" style="background: var(--cream)">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Latest From HHCJ</span>
+          <h2 style="color: var(--navy)">
+            News, Stories &amp; Mission Updates
+          </h2>
+          <div class="sky-line center"></div>
+          <p>
+            Stay informed about the work being done in God's name across our
+            apostolates and communities.
+          </p>
+        </div>
+        <div class="news-grid">
+          <div class="news-card reveal d1">
+            <div class="news-img c1">
+              <div>🏫</div>
+              <div class="overlay"><span>Read More →</span></div>
+            </div>
+            <div class="news-body">
+              <div class="news-tag">Mission Update</div>
+              <div class="news-date">March 1, 2026</div>
+              <div class="news-title">
+                Sisters Launch New Youth Ministry in Houston
+              </div>
+              <p class="news-excerpt">
+                A new after-school program in South Houston is already serving
+                over 120 children with tutoring, mentorship, and faith formation
+                guided by our sisters.
+              </p>
+              <a href="#" class="text-link">Read Story →</a>
+            </div>
+          </div>
+          <div class="news-card reveal d2">
+            <div class="news-img c2">
+              <div>✝</div>
+              <div class="overlay"><span>Read More →</span></div>
+            </div>
+            <div class="news-body">
+              <div class="news-tag">Vocations</div>
+              <div class="news-date">February 14, 2026</div>
+              <div class="news-title">
+                Sister Agnes Shares Her Vocation Story
+              </div>
+              <p class="news-excerpt">
+                In a moving interview, Sister Agnes reflects on the moment she
+                heard God's call, the joy of community life, and what she wishes
+                more young women knew about religious vocation.
+              </p>
+              <a href="#" class="text-link">Read Story →</a>
+            </div>
+          </div>
+          <div class="news-card reveal d3">
+            <div class="news-img c3">
+              <div>🌟</div>
+              <div class="overlay"><span>Read More →</span></div>
+            </div>
+            <div class="news-body">
+              <div class="news-tag">Events</div>
+              <div class="news-date">January 28, 2026</div>
+              <div class="news-title">
+                Annual Gala Raises Record Funds for Mission
+              </div>
+              <p class="news-excerpt">
+                This year's Annual Mission Gala exceeded all expectations,
+                raising over $180,000 to fund education, healthcare, and
+                community development programs across our apostolates.
+              </p>
+              <a href="#" class="text-link">Read Story →</a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-10 reveal">
+          <a href="#" class="btn btn-outline-navy">Read All Stories</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter">
+      <div class="nl-icon">✉️</div>
+      <h2 class="reveal">Join Our Mission Community</h2>
+      <p class="reveal d1">
+        Receive inspiring stories, mission updates, prayer intentions, and ways
+        to make a difference — straight to your inbox.
+      </p>
+      <div class="subscribe-form reveal d2">
+        <input type="email" placeholder="Enter your email address" />
+        <button>Subscribe →</button>
+      </div>
+      <p class="subscribe-note reveal d3">
+        No spam. Unsubscribe anytime. Your data is safe with us.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <img src="./images/logo-white-bg.png" />
+          </a>
+          <p>
+            Handmaids of the Holy Child Jesus — transforming lives through
+            faith, service, and compassion since 1931.
+          </p>
+          <div class="footer-contact">
+            <span>📍 USA Province · Houston, TX</span>
+            <span>📞 +1 (555) 000-0000</span>
+            <span>✉ info@hhcjusa.org</span>
+          </div>
+          <div class="footer-socials">
+            <a href="#" class="social-btn">f</a>
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Mission</a></li>
+            <li><a href="#">History</a></li>
+            <li><a href="#">News</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ministry</h4>
+          <ul>
+            <li><a href="#">Request Prayer</a></li>
+            <li><a href="#">Donate</a></li>
+            <li><a href="#">Apostolates</a></li>
+            <li><a href="#">Vocations</a></li>
+            <li><a href="#">Photo Gallery</a></li>
+            <li><a href="#">Where We Serve</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Every Gift Matters</h4>
+          <p class="footer-donate-text">
+            Your donation transforms lives and spreads the Gospel mission
+            worldwide. Choose an amount to get started.
+          </p>
+          <div class="donate-chips">
+            <div class="chip" onclick="selectChip(this)">$25</div>
+            <div class="chip active" onclick="selectChip(this)">$50</div>
+            <div class="chip" onclick="selectChip(this)">$100</div>
+            <div class="chip" onclick="selectChip(this)">Custom</div>
+          </div>
+          <a
+            href="#donate"
+            class="btn btn-sky"
+            style="width: 100%; justify-content: center"
+            >Donate Now ↗</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 HHCJ USA Province. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a><a href="#">Terms</a
+          ><a href="#">Sitemap</a>
+        </div>
+        <p>Made with ❤️ for the mission</p>
+      </div>
+    </footer>
+
+    <script>
+      // Navbar scroll
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 60);
+      });
+
+      // Reveal on scroll
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add('visible');
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll('.reveal, .reveal-left, .reveal-right')
+        .forEach((el) => revealObs.observe(el));
+
+      // Count-up
+      function countUp(el, target) {
+        const isYear = target > 999;
+        const duration = 2000;
+        const startVal = isYear ? target - 40 : 0;
+        const suffix = target === 1931 ? '' : '+';
+        const t0 = performance.now();
+        (function tick(now) {
+          const p = Math.min((now - t0) / duration, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent =
+            Math.round(startVal + (target - startVal) * ease) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      }
+      const cntObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const t = parseInt(e.target.dataset.target);
+              if (t) countUp(e.target, t);
+              cntObs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      document
+        .querySelectorAll('[data-target]')
+        .forEach((el) => cntObs.observe(el));
+
+      // Chip select
+      function selectChip(el) {
+        el.closest('.donate-chips')
+          .querySelectorAll('.chip')
+          .forEach((c) => c.classList.remove('active'));
+        el.classList.add('active');
+      }
+    </script>
+  </body>
+</html>
